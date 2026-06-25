@@ -1,0 +1,1855 @@
+/* ============================================================
+   작업공간 (Workspace) - 메인 스타일시트
+   PROJECT_GUIDELINES.md 기준: 순수 CSS만 사용
+   ============================================================ */
+
+
+/* ============================================================
+   1. 디자인 토큰 (색상, 간격, 폰트 등 전체에서 쓰는 공통 변수)
+   ============================================================ */
+:root {
+  /* 배경 색상 계열 */
+  --bg-base:        #0d1117;   /* 페이지 전체 배경 */
+  --bg-surface:     #161b22;   /* 카드 배경 */
+  --bg-surface-2:   #1c2333;   /* 카드 내부 강조 배경 */
+  --bg-hover:       #21283b;   /* 호버 시 배경 */
+
+  /* 테두리 색상 */
+  --border-subtle:  rgba(255, 255, 255, 0.07);
+  --border-focus:   rgba(99, 179, 237, 0.5);
+
+  /* 텍스트 색상 */
+  --text-primary:   #e6edf3;   /* 주요 텍스트 */
+  --text-secondary: #8b949e;   /* 보조 텍스트 */
+  --text-muted:     #484f58;   /* 흐린 텍스트 */
+
+  /* 포인트 색상 (보라-파랑 계열 그라디언트 테마) */
+  --accent-1:       #7c5cbf;   /* 보라 */
+  --accent-2:       #4f8ef7;   /* 파랑 */
+  --accent-3:       #63b3ed;   /* 하늘 */
+  --accent-green:   #3fb950;   /* 초록 (완료/성공) */
+  --accent-red:     #f85149;   /* 빨강 (경고/삭제) */
+  --accent-yellow:  #e3b341;   /* 노랑 (강조) */
+
+  /* 그라디언트 */
+  --gradient-accent: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  --gradient-card:   linear-gradient(145deg, #1c2333, #161b22);
+
+  /* 그림자 */
+  --shadow-card:    0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-hover:   0 8px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow:    0 0 20px rgba(124, 92, 191, 0.2);
+
+  /* 간격 */
+  --gap-sm:   8px;
+  --gap-md:   16px;
+  --gap-lg:   24px;
+  --gap-xl:   32px;
+
+  /* 둥근 모서리 */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+
+  /* 애니메이션 속도 */
+  --transition: 0.25s ease;
+}
+
+
+/* ============================================================
+   2. 기본 초기화 (브라우저마다 다른 기본값 통일)
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;   /* 패딩이 크기 안에 포함되도록 */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  /* 폰트: 한글은 Noto Sans KR, 영문은 Inter */
+  font-family: 'Inter', 'Noto Sans KR', -apple-system, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+
+  /* 배경에 미묘한 점 패턴 추가 (고급스러운 느낌) */
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+}
+
+
+/* ============================================================
+   3. 전체 페이지 래퍼
+   ============================================================ */
+.page-wrapper {
+  max-width: 1400px;   /* 너무 넓어지지 않도록 최대 너비 제한 */
+  margin: 0 auto;      /* 가운데 정렬 */
+  padding: var(--gap-md) var(--gap-lg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ============================================================
+   4. 상단 헤더
+   ============================================================ */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--gap-md) 0;
+  margin-bottom: var(--gap-lg);
+
+  /* 헤더 하단에 얇은 구분선 */
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+/* 로고 아이콘 (별 모양) */
+.logo-icon {
+  font-size: 1.4rem;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(124, 92, 191, 0.6));
+
+  /* 천천히 회전하는 애니메이션 */
+  animation: spin-slow 8s linear infinite;
+}
+
+/* 사이트 제목 */
+.site-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+/* 헤더 우측 부제목 */
+.header-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+
+/* ============================================================
+   5. 메인 대시보드 그리드 레이아웃
+   ============================================================ */
+.dashboard-grid {
+  flex: 1;   /* 남은 세로 공간 채우기 */
+  display: grid;
+
+  /* PC: 4열 그리드 */
+  grid-template-columns: repeat(4, 1fr);
+
+  /* 위젯 자동 높이 지정 */
+  grid-auto-rows: 220px;
+
+  gap: var(--gap-md);
+  padding-bottom: var(--gap-lg);
+}
+
+
+/* ============================================================
+   6. 개별 위젯 카드 (기본 스타일)
+   ============================================================ */
+.widget-card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--gap-lg);
+  position: relative;
+  overflow: hidden;
+
+  /* 그림자 */
+  box-shadow: var(--shadow-card);
+
+  /* 호버 애니메이션 */
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+
+  /* 내부 콘텐츠 배치 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+/* 카드 호버 효과: 살짝 위로 떠오르는 느낌 */
+.widget-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover), var(--shadow-glow);
+  border-color: rgba(124, 92, 191, 0.3);
+}
+
+/* 카드 왼쪽 상단 모서리에 포인트 그라디언트 장식 */
+.widget-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  background: var(--gradient-accent);
+  opacity: 0.06;
+  border-radius: 0 0 100% 0;
+  transition: opacity var(--transition);
+}
+
+.widget-card:hover::before {
+  opacity: 0.12;
+}
+
+
+/* ============================================================
+   7. 위젯 내부 공통 요소
+   ============================================================ */
+
+/* 위젯 이름 라벨 */
+.widget-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* 임시 "개발 예정" 안내 텍스트 */
+.widget-placeholder {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: auto;  /* 카드 하단으로 밀기 */
+}
+
+
+/* ============================================================
+   8. 각 위젯별 그리드 위치 및 크기 지정
+   ============================================================ */
+
+/* 시계: 2열 × 1행 (넓게) */
+.widget-clock {
+  grid-column: span 2;
+}
+
+/* 스톱워치: 1열 × 1행 */
+.widget-stopwatch {
+  grid-column: span 1;
+}
+
+/* 포모도로: 1열 × 1행 */
+.widget-pomodoro {
+  grid-column: span 1;
+}
+
+/* 메모장: 2열 × 2행 (크게) */
+.widget-memo {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* To-do List: 1열 × 2행 (세로로 길게) */
+.widget-todo {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+/* D-Day: 1열 × 1행 */
+.widget-dday {
+  grid-column: span 1;
+  padding: 12px 16px; /* 위아래 패딩을 더 줄여 세로 공간 확보 */
+  gap: 4px !important; /* 위젯 내부의 수직 요소들 간의 간격을 좁힘 */
+}
+
+/* 북마크: 2열 × 1행 */
+.widget-bookmark {
+  grid-column: span 2;
+}
+
+/* 계산기: 1열 × 2행 (버튼 5줄이 다 보이도록 세로 확장) */
+.widget-calculator {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+
+/* ============================================================
+   9. 하단 푸터
+   ============================================================ */
+.site-footer {
+  text-align: center;
+  padding: var(--gap-md) 0;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+
+/* ============================================================
+   10. 시계 & 날짜 위젯 전용 스타일
+   ============================================================ */
+
+/* 시계, 날씨, 달력을 좌우로 배치하는 컨테이너 */
+.clock-calendar-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center; /* 수직 가운데 정렬 */
+  justify-content: space-between;
+  gap: 14px; /* 3단 배치를 위해 간격을 14px로 미세 조정 */
+  flex: 1;
+  width: 100%;
+}
+
+/* 시계 본체: 세로 중앙 정렬 (왼쪽 영역) */
+.clock-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1.1; /* 3단 정렬 비율 조정 */
+  gap: 4px;
+  min-width: 0;
+}
+
+/* 시:분 행 */
+.clock-time-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+/* 오전/오후 뱃지 */
+.clock-ampm {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-3);
+  background: rgba(99, 179, 237, 0.12);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(99, 179, 237, 0.2);
+  letter-spacing: 0.05em;
+  /* 부드럽게 색상 변할 수 있도록 */
+  transition: color var(--transition);
+}
+
+/* 시:분 큰 숫자 */
+.clock-hhmm {
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums; /* 숫자 너비 일정하게 */
+
+  /* 그라디언트 텍스트 */
+  background: linear-gradient(135deg, #e6edf3 30%, var(--accent-3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  /* 숫자 변할 때 미묘한 애니메이션 */
+  transition: opacity 0.1s ease;
+}
+
+/* 초 행 */
+.clock-seconds-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: -4px;
+}
+
+/* 초 숫자 */
+.clock-ss {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch; /* 항상 2자리 너비 유지 */
+}
+
+/* "초" 텍스트 */
+.clock-ss-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* 날짜 & 요일 */
+.clock-date {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 12px; /* 구분선 윗간격을 조금 더 늘려 안정적으로 변경 */
+  padding-top: 12px; /* 패딩간격 확보 */
+
+  /* 날짜 위에 구분선 */
+  border-top: 1px solid var(--border-subtle);
+  letter-spacing: 0.02em;
+}
+
+/* ─────────────────────────────────────────
+   오늘의 날씨 위젯 스타일 (가운데 영역)
+   ───────────────────────────────────────── */
+.clock-weather {
+  flex: 0.9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  min-width: 155px;
+  max-width: 180px;
+  min-height: 122px; /* 달력과 높이를 어느 정도 맞추기 위함 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px); /* 달력과 일관되게 위로 살짝 올림 */
+  transition: all var(--transition);
+}
+
+/* 날씨 정보 화면 */
+.weather-info {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+/* 도시 이름 */
+.weather-city {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-3);
+  text-align: center;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  letter-spacing: 0.04em;
+}
+
+/* 날씨 이모지 & 온도 가로 배치 */
+.weather-temp-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+/* 날씨 이모지 */
+.weather-icon {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+}
+
+/* 현재 온도 */
+.weather-temp {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+/* 날씨 설명 문구 */
+.weather-desc {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-align: center;
+  font-weight: 400;
+}
+
+/* 하단 메타 영역 (갱신시각, 설정버튼) */
+.weather-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 갱신 시각 */
+.weather-updated {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 설정 톱니바퀴 버튼 */
+.btn-weather-gear {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 2px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition), transform 0.1s ease;
+}
+
+.btn-weather-gear:hover {
+  color: var(--accent-3);
+  transform: rotate(30deg);
+}
+
+/* ─────────────────────────────────────────
+   날씨 API 설정 폼 스타일
+   ───────────────────────────────────────── */
+.weather-config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  justify-content: center;
+}
+
+/* 폼 제목 */
+.weather-config-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+/* 폼 입력창 */
+.weather-config-input {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  padding: 4px 6px;
+  outline: none;
+  width: 100%;
+  transition: border-color var(--transition);
+}
+
+.weather-config-input::placeholder {
+  color: var(--text-muted);
+}
+
+.weather-config-input:focus {
+  border-color: var(--border-focus);
+}
+
+/* 설정 버튼 묶음 */
+.weather-config-buttons {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+/* 저장/취소 버튼 공통 */
+.btn-weather-save,
+.btn-weather-cancel {
+  flex: 1;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.68rem;
+  padding: 4px 0;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  transition: background var(--transition), transform 0.1s ease;
+}
+
+.btn-weather-save {
+  background: var(--gradient-accent);
+  color: #fff;
+}
+
+.btn-weather-save:hover {
+  filter: brightness(1.1);
+}
+
+.btn-weather-save:active {
+  transform: scale(0.96);
+}
+
+.btn-weather-cancel {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+.btn-weather-cancel:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+.btn-weather-cancel:active {
+  transform: scale(0.96);
+}
+
+/* 로딩 & 에러 메세지 */
+.weather-status-msg {
+  font-size: 0.65rem;
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.weather-status-msg.error {
+  color: var(--accent-red);
+}
+
+/* ─────────────────────────────────────────
+   미니 달력 스타일 (오른쪽 영역)
+   ───────────────────────────────────────── */
+.clock-calendar {
+  flex: 0.75;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 10px; /* 패딩을 더 줄여 세로 높이 축소 */
+  min-width: 150px; /* 가로폭을 좀 더 컴팩트하게 조절 */
+  max-width: 165px; /* 가로폭을 좀 더 컴팩트하게 조절 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px); /* 달력 전체를 위로 살짝 들어올려 왼쪽 날짜선과 맞춤 */
+}
+
+/* 달력 타이틀 (연도.월) */
+.cal-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-3);
+  text-align: center;
+  margin-bottom: 4px; /* 마진 축소 */
+  letter-spacing: 0.08em;
+}
+
+/* 달력 행 그리드 레이아웃 공통 */
+.cal-week-row,
+.cal-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.cal-week-row {
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 3px;
+  margin-bottom: 3px;
+}
+
+/* 요일 및 날짜 텍스트 기본 스타일 */
+.cal-label,
+.cal-day {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px; /* 행간 높이를 줄여 아래 라인을 맞춤 */
+}
+
+.cal-label {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* 요일별 색상 구분 */
+.cal-label.sun,
+.cal-day.sun {
+  color: #ff6b6b; /* 일요일: 부드러운 빨간색 */
+}
+
+.cal-label.sat,
+.cal-day.sat {
+  color: #4dabf7; /* 토요일: 부드러운 파란색 */
+}
+
+.cal-day.empty {
+  visibility: hidden;
+}
+
+/* 오늘 날짜 표시 강조 스타일 (둥근 그라디언트 뱃지) */
+.cal-day.today {
+  color: #fff !important;
+  font-weight: 700;
+  background: var(--gradient-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(124, 92, 191, 0.5);
+}
+
+
+
+
+/* ============================================================
+   10. 애니메이션 정의
+   ============================================================ */
+
+/* 로고 별 아이콘 천천히 회전 */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+
+/* 카드가 처음 로드될 때 아래에서 위로 나타나는 효과 */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 각 카드에 순서대로 나타나는 딜레이 적용 */
+.widget-card:nth-child(1) { animation: fade-up 0.5s ease 0.05s both; }
+.widget-card:nth-child(2) { animation: fade-up 0.5s ease 0.10s both; }
+.widget-card:nth-child(3) { animation: fade-up 0.5s ease 0.15s both; }
+.widget-card:nth-child(4) { animation: fade-up 0.5s ease 0.20s both; }
+.widget-card:nth-child(5) { animation: fade-up 0.5s ease 0.25s both; }
+.widget-card:nth-child(6) { animation: fade-up 0.5s ease 0.30s both; }
+.widget-card:nth-child(7) { animation: fade-up 0.5s ease 0.35s both; }
+.widget-card:nth-child(8) { animation: fade-up 0.5s ease 0.40s both; }
+
+
+/* ============================================================
+   11. 반응형 디자인 (화면 크기에 따른 레이아웃 변경)
+   ============================================================ */
+
+/* 태블릿 (1024px 이하): 2열 그리드 */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 태블릿에서 2열 넘는 것은 2열로 제한 */
+  .widget-clock,
+  .widget-memo,
+  .widget-bookmark {
+    grid-column: span 2;
+  }
+
+  .widget-stopwatch,
+  .widget-pomodoro,
+  .widget-dday,
+  .widget-calculator {
+    grid-column: span 1;
+  }
+
+  .widget-todo {
+    grid-column: span 1;
+  }
+}
+
+/* 모바일 (600px 이하): 1열 그리드 */
+@media (max-width: 600px) {
+  .page-wrapper {
+    padding: var(--gap-sm) var(--gap-md);
+  }
+
+  .site-title {
+    font-size: 1.2rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;  /* 1열로 변경 */
+    grid-auto-rows: auto;         /* 높이 자동 */
+  }
+
+  /* 모바일에서는 모든 카드가 1열, 고정 높이 */
+  .widget-card {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+    min-height: 180px;
+  }
+
+  /* 모바일 환경 시계 및 날씨/달력 정렬 대응 */
+  .clock-calendar-container {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .clock-body {
+    align-items: center;
+    text-align: center;
+    margin-bottom: 4px;
+    flex: none;
+    width: 100%;
+  }
+
+  .clock-hhmm {
+    font-size: 2.6rem; /* 폰트 축소로 짤림 방지 */
+  }
+
+  .clock-date {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+
+  .clock-weather,
+  .clock-calendar {
+    width: 100%;
+    max-width: 220px;
+    min-width: unset;
+    transform: none;
+    margin: 0 auto;
+  }
+}
+
+
+/* ============================================================
+   11. 타이머 공통 스타일 (스톱워치 & 포모도로 공유)
+   ============================================================ */
+
+/* 타이머 숫자 표시 영역 */
+.timer-display {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums; /* 숫자 너비를 항상 일정하게 */
+  color: var(--text-primary);
+  line-height: 1;
+  margin: 6px 0;
+}
+
+/* 스톱워치의 센티초 (.00) — 작고 흐리게 */
+.timer-ms {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* 버튼들이 나란히 놓이는 행 */
+.timer-buttons {
+  display: flex;
+  gap: var(--gap-sm);
+  margin-top: auto;
+}
+
+/* 타이머 버튼 기본 */
+.btn-timer {
+  flex: 1;
+  padding: 8px 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+/* 시작 버튼: 보라-파랑 그라디언트 */
+.btn-start {
+  background: var(--gradient-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(124, 92, 191, 0.35);
+}
+
+.btn-start:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(124, 92, 191, 0.5);
+}
+
+.btn-start:active { transform: translateY(0); }
+
+/* 실행 중일 때 버튼이 빨간색(정지)으로 바뀜 (JS에서 클래스 추가) */
+.btn-start.is-running {
+  background: linear-gradient(135deg, #f85149, #c0392b);
+  box-shadow: 0 2px 12px rgba(248, 81, 73, 0.35);
+}
+
+.btn-start.is-running:hover {
+  box-shadow: 0 4px 18px rgba(248, 81, 73, 0.5);
+}
+
+/* 초기화 버튼: 어두운 배경 */
+.btn-reset {
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-reset:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+
+/* ============================================================
+   12. 포모도로 전용 스타일
+   ============================================================ */
+
+/* 모드 표시 행 */
+.pomo-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+/* 집중/휴식 모드 뱃지 */
+.pomo-mode-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* 집중 모드: 보라 계열 */
+.pomo-focus {
+  background: rgba(124, 92, 191, 0.18);
+  color: #b39ddb;
+  border: 1px solid rgba(124, 92, 191, 0.3);
+}
+
+/* 휴식 모드: 초록 계열 */
+.pomo-break {
+  background: rgba(63, 185, 80, 0.15);
+  color: #56d364;
+  border: 1px solid rgba(63, 185, 80, 0.3);
+}
+
+/* 회차 표시 */
+.pomo-round {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 포모도로 숫자: 보라 그라디언트 */
+.pomo-display {
+  background: linear-gradient(135deg, #e6edf3 30%, #b39ddb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 휴식 모드일 때 초록 그라디언트로 변경 (JS에서 클래스 추가) */
+.pomo-display.is-break {
+  background: linear-gradient(135deg, #e6edf3 30%, var(--accent-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+/* ============================================================
+   13. 메모장 위젯 스타일
+   ============================================================ */
+
+/* 글자 수 카운터 */
+.memo-charcount {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: -4px;
+}
+
+/* 텍스트 입력 영역 */
+.memo-textarea {
+  flex: 1;                          /* 카드 안에서 남은 공간 모두 사용 */
+  width: 100%;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  padding: 10px 12px;
+  resize: none;                     /* 크기 조절 핸들 숨기기 */
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.memo-textarea:focus {
+  border-color: var(--border-focus);
+}
+
+.memo-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* 자동 저장 안내 문구 */
+.memo-saved {
+  font-size: 0.72rem;
+  color: var(--accent-green);
+  text-align: right;
+  opacity: 0;                       /* 평소에는 숨김 */
+  transition: opacity 0.5s ease;
+}
+
+.memo-saved.show {
+  opacity: 1;                       /* JS에서 .show 추가 시 표시 */
+}
+
+
+/* ============================================================
+   14. To-do List 위젯 스타일
+   ============================================================ */
+
+/* 투두 헤더 가로 배치 정렬 */
+.todo-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* 완료 청소 버튼 스타일 */
+.todo-cleanup-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 3px 7px;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.todo-cleanup-btn:hover {
+  background: rgba(239, 83, 80, 0.08); /* 붉은색 톤으로 은은하게 피드백 */
+  border-color: rgba(239, 83, 80, 0.3);
+  color: #ef5350; /* 부드러운 빨간색 */
+}
+
+/* 완료율 진행 바 배경 */
+.todo-progress-wrap {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+/* 완료율 진행 바 채움 (JS에서 width% 조절) */
+.todo-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gradient-accent);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* 완료율 텍스트 */
+.todo-progress-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 2px;
+}
+
+/* 할 일 목록 (ul) */
+.todo-list {
+  flex: 1;
+  overflow-y: auto;                 /* 항목이 많아지면 스크롤 */
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+}
+
+/* 스크롤바 스타일 */
+.todo-list::-webkit-scrollbar { width: 3px; }
+.todo-list::-webkit-scrollbar-track { background: transparent; }
+.todo-list::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 99px; }
+
+/* 개별 할 일 항목 */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: border-color var(--transition), opacity var(--transition);
+  cursor: pointer;
+}
+
+.todo-item:hover {
+  border-color: var(--border-subtle);
+}
+
+/* 완료된 항목 */
+.todo-item.done {
+  opacity: 0.45;
+}
+
+.todo-item.done .todo-item-text {
+  text-decoration: line-through;
+}
+
+/* 체크박스 커스텀 */
+.todo-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-subtle);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 10px;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.todo-item.done .todo-checkbox {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #fff;
+}
+
+/* 할 일 텍스트 */
+.todo-item-text {
+  flex: 1;
+  font-size: 0.83rem;
+  color: var(--text-primary);
+}
+
+/* 삭제 버튼 */
+.todo-delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0 2px;
+  opacity: 0;
+  transition: opacity var(--transition), color var(--transition);
+}
+
+.todo-item:hover .todo-delete-btn {
+  opacity: 1;
+}
+
+.todo-delete-btn:hover {
+  color: var(--accent-red);
+}
+
+/* 입력 행 */
+.todo-input-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.todo-input {
+  flex: 1;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.83rem;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.todo-input:focus { border-color: var(--border-focus); }
+.todo-input::placeholder { color: var(--text-muted); }
+
+/* + 추가 버튼 */
+.todo-add-btn {
+  width: 32px;
+  height: 32px;
+  background: var(--gradient-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.todo-add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 92, 191, 0.4);
+}
+
+
+/* ============================================================
+   15. D-Day 위젯 스타일
+   ============================================================ */
+
+/* D-Day 숫자 크게 표시 */
+.dday-result {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0; /* 마진 줄임 */
+}
+
+.dday-number {
+  font-size: 2.3rem; /* 크기를 축소하여 세로 공간을 세이브 */
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dday-unit {
+  font-size: 0.9rem; /* 글씨 소폭 축소 */
+  color: var(--text-secondary);
+}
+
+/* 이벤트 이름 */
+.dday-event-name {
+  font-size: 0.8rem; /* 미세 축소 */
+  color: var(--text-secondary);
+  margin-bottom: 2px; /* 8px에서 2px로 축소하여 세로 공간 절약 */
+}
+
+/* 입력 폼 */
+.dday-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px; /* auto에서 고정 여백으로 바꾸어 하단 짤림 방지 */
+}
+
+/* 입력칸 가로 배치 그룹 */
+.dday-input-group {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+}
+
+.dday-input-group .dday-text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.dday-input-group .dday-date-input {
+  flex: 1.2;
+  min-width: 0;
+}
+
+.dday-text-input,
+.dday-date-input {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8rem; /* 약간 키워서 쉽게 입력 가능 */
+  padding: 6px 8px; /* 입력 타겟 넓힘 */
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.dday-text-input:focus,
+.dday-date-input:focus { border-color: var(--border-focus); }
+.dday-text-input::placeholder { color: var(--text-muted); }
+
+/* 날짜 입력 달력 아이콘 색상 */
+.dday-date-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+  cursor: pointer;
+}
+
+.dday-set-btn {
+  background: var(--gradient-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem; /* 약간 키워서 클릭을 쉽게 함 */
+  font-weight: 600;
+  padding: 7px; /* 여백 확보 */
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.dday-set-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 92, 191, 0.4);
+}
+
+
+/* ============================================================
+   16. 아침 외국어 학습 위젯 스타일 (북마크 대체)
+   ============================================================ */
+
+/* 위젯 카드 */
+.widget-foreign-study {
+  grid-column: span 2; /* 기존 북마크와 동일하게 2열 차지 */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 14px 20px !important; /* 위아래 패딩을 줄여 세로 짤림 방지 */
+}
+
+/* 입력 폼 래퍼 */
+.study-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px; /* 간격 축소 */
+  flex: 1;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+/* 개별 입력 필드 그룹 */
+.study-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px; /* 간격 축소 */
+}
+
+.study-input-label {
+  font-size: 0.7rem; /* 미세 축소 */
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 입력 필드 (input/textarea) */
+.study-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 6px 10px; /* 패딩 축소 */
+  outline: none;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.study-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.75rem;
+}
+
+.study-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 8px rgba(99, 179, 237, 0.2);
+}
+
+/* 오늘의 학습 시작 버튼 */
+.btn-study-start {
+  background: var(--gradient-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 0; /* 패딩 축소 */
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  margin-top: 4px; /* 마진 축소 */
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.btn-study-start:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgba(124, 92, 191, 0.4);
+}
+
+.btn-study-start:active {
+  transform: scale(0.98);
+}
+
+/* ─────────────────────────────────────────
+   학습 카드 뷰 스타일
+   ───────────────────────────────────────── */
+.study-card-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+  padding: 2px 0;
+  position: relative;
+}
+
+/* 수정(연필) 버튼 */
+.btn-study-edit {
+  position: absolute;
+  top: -24px;
+  right: -8px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.btn-study-edit:hover {
+  color: var(--accent-3);
+  transform: scale(1.15);
+}
+
+/* 학습 문장 로우 */
+.study-sentence-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.01);
+  border-left: 2px solid var(--border-subtle);
+  padding: 4px 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition: border-color var(--transition);
+}
+
+.study-sentence-row:hover {
+  border-color: var(--accent-3);
+}
+
+/* 언어 표시 뱃지 */
+.study-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  width: fit-content;
+  text-transform: uppercase;
+}
+
+.study-badge.en {
+  color: #ffb703;
+  background: rgba(255, 183, 3, 0.08);
+}
+
+.study-badge.es {
+  color: #ffb703;
+  background: rgba(255, 183, 3, 0.08);
+}
+
+/* 실제 인용구 문장 */
+.study-sentence-text {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+  font-style: italic;
+  word-break: break-word;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+
+/* ============================================================
+   17. 계산기 위젯 스타일
+   ============================================================ */
+
+/* 계산기 결과 화면 */
+.calc-screen {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;          /* 상하 패딩 늘림 */
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+/* 이전 식 표시 (작게) */
+.calc-expression {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  min-height: 1.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 현재 숫자 표시 (크게) */
+.calc-display {
+  font-size: 2.4rem;           /* 더 크게 */
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* 숫자에 은은한 그라디언트 */
+  background: linear-gradient(135deg, #e6edf3 50%, var(--accent-3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 버튼 격자 (4열) */
+.calc-pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;                    /* 버튼 간격 늘림 */
+  flex: 1;                     /* 카드 남은 공간 채우기 */
+}
+
+/* 개별 버튼 */
+.calc-btn {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);   /* 더 둥글게 */
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;                   /* 폰트 크게 */
+  font-weight: 500;
+  padding: 0;                        /* flex로 중앙 정렬 */
+  min-height: 44px;                  /* 최소 높이 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.calc-btn:hover {
+  background: var(--bg-hover);
+  transform: scale(1.04);
+}
+
+.calc-btn:active { transform: scale(0.97); }
+
+/* 기능 버튼 (C, +/-, %) — 밝은 회색 */
+.calc-btn-fn {
+  background: rgba(255,255,255,0.07);
+  color: var(--text-primary);
+}
+
+/* 연산자 버튼 (÷ × − +) — 보라 계열 */
+.calc-btn-op {
+  background: rgba(124, 92, 191, 0.2);
+  color: #c4b5fd;
+  border-color: rgba(124, 92, 191, 0.25);
+  font-weight: 600;
+}
+
+.calc-btn-op:hover {
+  background: rgba(124, 92, 191, 0.35);
+}
+
+/* 0 버튼 (2칸 너비) */
+.calc-btn-zero {
+  grid-column: span 2;
+}
+
+/* = 버튼 (보라 그라디언트) */
+.calc-btn-eq {
+  background: var(--gradient-accent);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(124, 92, 191, 0.35);
+}
+
+.calc-btn-eq:hover {
+  box-shadow: 0 4px 16px rgba(124, 92, 191, 0.5);
+  transform: scale(1.04);
+}
+
+
+/* ============================================================
+   18. 습관 트래커 위젯 스타일
+   ============================================================ */
+
+.widget-habit {
+  padding: 16px; /* 습관 트래커도 공간 확보를 위해 패딩 축소 */
+}
+
+/* 진행바 + 텍스트 행 */
+.habit-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* 진행바 배경 */
+.habit-progress-wrap {
+  flex: 1;
+  height: 5px;
+  background: var(--bg-surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+/* 진행바 채움 */
+.habit-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-green), #a8f0a8);
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+/* 완료 카운트 */
+.habit-progress-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 습관 목록 */
+.habit-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* 기존 5px */
+  flex: 1;
+  overflow-y: auto;
+}
+
+.habit-list::-webkit-scrollbar { width: 3px; }
+.habit-list::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 99px; }
+
+/* 개별 습관 항목 */
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 7px; /* 기존 9px */
+  padding: 4px 7px; /* 기존 7px 9px */
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), opacity var(--transition);
+}
+
+.habit-item:hover {
+  border-color: var(--border-subtle);
+  background: var(--bg-hover);
+}
+
+/* 완료된 항목 */
+.habit-item.done { opacity: 0.45; }
+
+/* 원형 체크 아이콘 */
+.habit-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.habit-item.done .habit-check {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #fff;
+}
+
+/* 습관 이모지 */
+.habit-emoji {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* 습관 이름 */
+.habit-name {
+  flex: 1;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.habit-item.done .habit-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* 자정 초기화 안내 */
+.habit-reset-info {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 4px;
+}
+
+/* 전체 완료 축하 메시지 */
+.habit-all-done {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--accent-green);
+  font-weight: 600;
+  padding: 6px 0;
+  animation: fade-up 0.4s ease both;
+}
+
+
+/* ============================================================
+   19. 카운터형 습관 스타일 (물 마시기, 운동하기 등)
+   ============================================================ */
+
+/* 카운터 항목 레이아웃 */
+.habit-item.habit-counter {
+  flex-direction: column;     /* 세로 배치 */
+  align-items: flex-start;
+  gap: 4px; /* 기존 6px */
+  cursor: default;            /* 항목 자체 클릭 비활성 */
+}
+
+/* 상단 행: 이모지 + 이름 + 카운트 숫자 */
+.counter-top-row {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* 기존 7px */
+  width: 100%;
+}
+
+/* 현재 횟수/잔 표시 */
+.counter-count-text {
+  margin-left: auto;
+  font-size: 0.72rem; /* 기존 0.75rem */
+  font-weight: 600;
+  color: var(--accent-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 카운터 원형 버튼들이 들어가는 행 */
+.counter-drops {
+  display: flex;
+  gap: 4px; /* 기존 5px */
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* 개별 카운터 아이콘 — 순수 CSS 원형 */
+.habit-drop {
+  width: 22px; /* 19px에서 확대하여 마우스 클릭을 쾌적하게 조절 */
+  height: 22px; /* 19px에서 확대하여 마우스 클릭을 쾌적하게 조절 */
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+/* ─────────────────────────────────────────
+   [테마 1] 물 마시기 (하늘색/파란색)
+   ───────────────────────────────────────── */
+.theme-water .habit-drop {
+  border: 2px solid rgba(99, 179, 237, 0.35); /* 선을 좀더 두껍게 복구 */
+}
+.theme-water .habit-drop::after {
+  content: '';
+  position: absolute;
+  width: 7px; /* 5px에서 클릭 지점을 인지할 수 있게 확대 */
+  height: 7px; /* 5px에서 클릭 지점을 인지할 수 있게 확대 */
+  border-radius: 50%;
+  background: rgba(99, 179, 237, 0.25);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: background var(--transition);
+}
+.theme-water .habit-drop:hover {
+  border-color: rgba(99, 179, 237, 0.7);
+  transform: scale(1.15);
+}
+.theme-water .habit-drop.filled {
+  background: linear-gradient(135deg, #4fb8f0, #63b3ed);
+  border-color: #4fb8f0;
+  box-shadow: 0 0 5px rgba(99, 179, 237, 0.4);
+}
+.theme-water .habit-drop.filled::after {
+  background: rgba(255, 255, 255, 0.55);
+}
+.theme-water .habit-drop.filled:hover {
+  background: linear-gradient(135deg, #3da8e0, #4fa3dd);
+  transform: scale(1.15);
+}
+
+/* ─────────────────────────────────────────
+   [테마 2] 운동하기 (에너제틱 주황색/오렌지)
+   ───────────────────────────────────────── */
+.theme-exercise .habit-drop {
+  border: 2px solid rgba(246, 173, 85, 0.35); /* 선을 좀더 두껍게 복구 */
+}
+.theme-exercise .habit-drop::after {
+  content: '';
+  position: absolute;
+  width: 7px; /* 5px에서 클릭 지점을 인지할 수 있게 확대 */
+  height: 7px; /* 5px에서 클릭 지점을 인지할 수 있게 확대 */
+  border-radius: 50%;
+  background: rgba(246, 173, 85, 0.25);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: background var(--transition);
+}
+.theme-exercise .habit-drop:hover {
+  border-color: rgba(246, 173, 85, 0.7);
+  transform: scale(1.15);
+}
+.theme-exercise .habit-drop.filled {
+  background: linear-gradient(135deg, #f0932b, #ff7e5f);
+  border-color: #f0932b;
+  box-shadow: 0 0 5px rgba(240, 147, 43, 0.4);
+}
+.theme-exercise .habit-drop.filled::after {
+  background: rgba(255, 255, 255, 0.55);
+}
+.theme-exercise .habit-drop.filled:hover {
+  background: linear-gradient(135deg, #e0821b, #f06e4f);
+  transform: scale(1.15);
+}
